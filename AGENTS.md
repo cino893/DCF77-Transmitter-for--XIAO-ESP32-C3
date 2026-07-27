@@ -10,9 +10,10 @@ flashable image; there is no service to "serve".
 ### Toolchain (installed by the update script)
 - `arduino-cli` (in `~/bin`, added to `PATH` via `~/.bashrc`).
 - ESP32 Arduino core `esp32:esp32` (board manager URL is configured by the update script).
-- The `Time` library pinned to **`Time@1.5.0`**. This is required: the sketch does
-  `#include <Time.h>`, and newer `Time` releases (1.6.x) renamed that header to
-  `TimeLib.h`, which breaks the build. Do not upgrade it.
+- No external Arduino libraries are required. The sketch uses only the C standard
+  `<time.h>` (for `struct tm`) plus the core `WiFi`/`Ticker` libraries. (Historically
+  it included `<Time.h>` from the external `Time` library, which forced pinning an
+  obsolete version; that dependency has been removed.)
 
 ### Build / lint / run
 - Compile (this is the build + effective lint for the sketch):
